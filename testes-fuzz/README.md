@@ -7,7 +7,7 @@ Status: implemented as an in-process seed-corpus runner. It is not a coverage-gu
 ## What it does and does not do
 
 - Runs every seed input in the declared corpus, once, against the target.
-- Records the planned inputs, the executions actually made, and the first failing input if one panics.
+- Records the planned inputs, the executions actually made, and the index and panic message of the first failing seed input if one panics. The failing input itself is not retained.
 - Performs no mutation of inputs, records no coverage, and does not link libFuzzer.
 
 A libFuzzer or cargo-fuzz campaign belongs in a separate adapter. That adapter returns `FuzzCampaign::Unavailable` when it cannot run, and never a pass.
