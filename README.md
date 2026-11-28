@@ -18,7 +18,7 @@ testes is not a test runner. It lets a project state a verification claim, runs 
 | [`testes-regression`](testes-regression/README.md)   | Regression              | `regression!`  | Implemented                                                          |
 | [`testes-mutation`](testes-mutation/README.md)       | Mutation                | `mutate!`      | Declaration, evidence, and assessment; no mutation campaign runner   |
 
-Each dimension crate depends only on `testes-core`, so you can add the ones you need. See [ADR-0003](docs/decisions/0003-eight-way-dimension-crate-split.md).
+Each dimension crate depends on `testes-core`, plus `paste` or `proptest` where its macro expansion needs them, so you can add the ones you need. See [ADR-0003](docs/decisions/0003-eight-way-dimension-crate-split.md).
 
 ## Usage
 

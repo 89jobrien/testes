@@ -35,9 +35,10 @@ The workspace is split into `testes-core` plus one crate per dimension
 `testes-conformance`, `testes-integration`, `testes-regression`,
 `testes-mutation`), so each dimension can be pulled in independently — see
 `docs/decisions/0003-eight-way-dimension-crate-split.md`. Each dimension crate
-depends only on `testes-core` for now; add a procedural-macro crate or a
-heavier backend dependency only when a reviewed grammar or implementation need
-requires it.
+depends on `testes-core`, plus `paste` (`testes-unit`) or `proptest` and `paste`
+(`testes-property`) where its macro expansion needs them. Add a procedural-macro
+crate or a heavier backend dependency only when a reviewed grammar or
+implementation need requires it.
 
 ## Open decisions
 
