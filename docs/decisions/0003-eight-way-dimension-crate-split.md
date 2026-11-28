@@ -33,7 +33,7 @@ testes/                     (workspace root, no root package)
 │                             evidence model, ports (TestBackend, ArtifactStore,
 │                             EvidenceSink, EvidenceEvaluator, GovernancePolicy,
 │                             ConformanceCase, SubjectFactory, etc.)
-├── testes-unit/               unit! — depends only on testes-core (ADR-0002: no
+├── testes-unit/               unit! — depends on testes-core and paste (ADR-0002: no
 │                             external engine, no TestBackend impl needed)
 ├── testes-property/           property! — will depend on testes-core + proptest
 ├── testes-fuzz/                fuzz! — will depend on testes-core + libfuzzer-sys/cargo-fuzz tooling

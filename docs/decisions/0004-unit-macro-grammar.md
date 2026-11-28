@@ -173,9 +173,8 @@ each case, not just the `#[test]` pass/fail bit.
 
 ## Implementation notes
 
-- Macro implementation goes in `testes-unit/src/lib.rs` or `testes-unit/src/unit.rs`
-  (re-exported from `lib.rs`), per the workspace split (ADR-0003). No separate
-  proc-macro crate needed.
+- Macro implementation goes in `testes-unit/src/lib.rs`, per the workspace split
+  (ADR-0003). No separate proc-macro crate needed.
 - The `Observed::Unavailable` reason string stays consistent across all `unit!`-generated
   evidence (enables searching/filtering on that reason in aggregate evidence stores).
 - `BackendIdentity::name` for native unit tests is `"native-rust-test"` to distinguish
