@@ -45,7 +45,7 @@ real Open/Closed need because there is nothing to open for extension yet.
    the composition root for its own evidence: it constructs a `TestDeclaration`,
    runs the example body, and builds an `EvidenceRecord`/`UnitEvidence` directly —
    no `dyn TestBackend`, `RunRequest`, or `ExecutionContext` indirection.
-2. `src/unit.rs` (the macro's implementation module, not yet written) owns exactly
+2. `testes-unit/src/lib.rs` (the macro's implementation module; this ADR was written when it was planned as `src/unit.rs`) owns exactly
    one responsibility (SRP): turning one `unit!` invocation into one `#[test] fn`
    plus its evidence-construction logic. It does not know about `ArtifactStore`,
    `EvidenceSink`, or persistence — those are separate ports this module has no

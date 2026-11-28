@@ -24,7 +24,7 @@ testes_mutation::mutate! {
 }
 ```
 
-The macro evaluates to a `MutationRecord`. The record is `#[must_use]`. Call `assert_satisfied()` or inspect `assessment` before you report the claim as verified. The macro panics with a contextual message if the id, subject, claim, or check identifiers are invalid.
+The macro evaluates to a `MutationRecord`. The record is `#[must_use]`. Call `assert_satisfied()` or inspect `assessment` before you report the claim as verified. The macro panics with `mutate! declaration must be valid` if the id, subject, claim, or check identifiers are invalid. The message does not name the bad field.
 
 ## Assessment rules
 

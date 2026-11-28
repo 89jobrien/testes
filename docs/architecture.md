@@ -46,7 +46,9 @@ Record decisions with context, alternatives, consequences, and validation before
 
 - Error diagnostics dependency choice — resolved per
   `docs/decisions/0001-layered-dependencies-and-native-testing-backends.md` (`miette` + `thiserror` added to core).
-- Macro grammar and hygienic dependency resolution.
+- Macro grammar for `prove!`, `integration!`, `regression!`, and `conformance!`
+  (`unit!`, `property!`, `fuzz!`, and `mutate!` are recorded in ADR-0004 through
+  ADR-0007), and hygienic dependency resolution.
 - Async/object-safe port execution.
 - Evidence serialization and schema evolution.
 - Cryptographic digest selection and artifact trust boundary.
