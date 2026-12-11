@@ -2,7 +2,7 @@
 
 ## Agreed design
 
-The eight entry points are `unit!`, `property!`, `fuzz!`, `prove!`, `conformance!`, `integration!`, `regression!`, and `mutate!`. They are planned APIs, not implemented symbols.
+The eight entry points are `unit!`, `property!`, `fuzz!`, `prove!`, `conformance!`, `integration!`, `regression!`, and `mutate!`. Seven are implemented. `conformance!` is planned API and not yet an implemented symbol. Per-crate status is in [current state](agent-context/AGENTS-current-state.md).
 
 Dependency direction:
 
@@ -35,9 +35,10 @@ The workspace is split into `testes-core` plus one crate per dimension
 `testes-conformance`, `testes-integration`, `testes-regression`,
 `testes-mutation`), so each dimension can be pulled in independently — see
 `docs/decisions/0003-eight-way-dimension-crate-split.md`. Each dimension crate
-depends only on `testes-core` for now; add a procedural-macro crate or a
-heavier backend dependency only when a reviewed grammar or implementation need
-requires it.
+depends on `testes-core`, plus `paste` (`testes-unit`) or `proptest` and `paste`
+(`testes-property`) where its macro expansion needs them. Add a procedural-macro
+crate or a heavier backend dependency only when a reviewed grammar or
+implementation need requires it.
 
 ## Open decisions
 
@@ -45,7 +46,9 @@ Record decisions with context, alternatives, consequences, and validation before
 
 - Error diagnostics dependency choice — resolved per
   `docs/decisions/0001-layered-dependencies-and-native-testing-backends.md` (`miette` + `thiserror` added to core).
-- Macro grammar and hygienic dependency resolution.
+- Macro grammar for `prove!`, `integration!`, `regression!`, and `conformance!`
+  (`unit!`, `property!`, `fuzz!`, and `mutate!` are recorded in ADR-0004 through
+  ADR-0007), and hygienic dependency resolution.
 - Async/object-safe port execution.
 - Evidence serialization and schema evolution.
 - Cryptographic digest selection and artifact trust boundary.

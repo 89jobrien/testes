@@ -14,7 +14,7 @@ coverage in `testes-core` and CI running `--workspace` (see
 `miette::Diagnostic` — `miette`/`thiserror` are `testes-core`'s only
 dependencies, added as a recorded exception to the prior std-only preference
 (see `docs/decisions/0001-layered-dependencies-and-native-testing-backends.md`).
-The eight dimension crates depend only on `testes-core`. `testes-fuzz` implements
+The eight dimension crates depend on `testes-core`; `testes-unit` also depends on `paste`, and `testes-property` also depends on `proptest` and `paste`. `testes-fuzz` implements
 `fuzz!` with an in-process seed-corpus runner (no coverage guidance, no libFuzzer;
 see `docs/decisions/0006-fuzz-macro-grammar.md`). `testes-model-check` implements
 `prove!` with a `ModelCheckBackend` port and no Kani dependency. `testes-integration`
